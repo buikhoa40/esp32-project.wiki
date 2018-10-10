@@ -30,3 +30,58 @@ Chọn Port tương ứng trong 'Tools' _->_ 'Port'
 Để tránh một số trường hợp dữ liệu ghi lên chip nhớ bị lỗi, ta gỉam mục 'Tools' _->_ 'Upload speed' về  115200 hoặc 460800
 
 5. 
+Nhấp 'Tools' _->_ 'Get Board Info' để xác nhập là mạch đã kết nối và tên, ID nhập dạng của mạch
+
+6.
+Nhấp 'Tools' _->_ 'Serial Monitor' (Ctrl+Shift+M hoặc Cmd+Shift+M) và chọn Baudrate tương ứng với rate đã chọn trong lệnh 'Serial.begin()' đã nạp vào mạch. Bấm reset trên mạch đễ xem output và chi tiết trong khi mạch khởi động.
+
+7.
+'Sketch' _->_ 'Compile' (Ctrl+R)    - biên dịch chương trình thành mã máy
+'Sketch' _->_ 'Upload' (Ctrl+U)     - tải mã máy này lên mạch
+
+## Cấu trúc 1 sketch (chương trình chạy trên Arduino)
+
+Để lập trình trên Arduino IDE thì ta cần biết C/C++, nhưng các thư viện trên Arduino lại không được viết dạng hướng đối tượng và không hoàn toàn đầy đủ các chức năng như một hệ điều hành.
+Arduino cũng hỗ trợ một số thứ bậc cao nhưng kiểu dữ liệu String gần giống trong Java, giúp ta ghép nối các chuỗi dễ dàng.
+Một sketch chỉ bao gồm 1 file duy nhất nhưng ta vẫn có thể viết các file mã nguồn .c và .h rồi include trong sketch.
+Các mạnh Arduino thường không thể chạy một hệ điều hành, chương trình từ sketch là chương trình duy nhất chạy trên CPU củ mạch và thường chạy trên 1 lõi, không có khả năng đa nhiệm.
+
+>
+```
+include <Arduino.h>
+/* gọi các thư viện, sử dụng nhiều các thư viện làm tăng kích thước chương trình và có thể vượt quá mức cho phép của ESP32 là 1.2Mbytes */
+
+void cac_ham_khac () {
+/* hàm tự tạo phục vụ quá trình chạy */
+}
+
+void setup() {
+/* mã trong hàm được chạy sau khi mạch được cấp nguồn hoặc bấm nút reset */
+}
+
+void loop() {
+/* hàm này được gọi liên tục sau khi hàm setup() kết thúc */
+}
+```
+
+## In thông in ra cổng Serial
+
+Cổng serial dùng để lập trình cũng được dùng để xem output, nhập ký tự
+
+Trước khi sử dụng, cần khởi động, 115200 ở đây là baud rate, đơn vị là kbits:
+```
+Serial.begin(115200);
+```
+
+In thông tin ra cổng serial
+```
+Serial.println("without newline...")
+Serial.printf("", ...)
+```
+
+Đọc một các ký tự từ Serial, hàm read sẽ trả lại ngay kết quả vì nó không chờ input:
+```
+char a;
+if (Serial.available())
+a = Serial.read()
+```
