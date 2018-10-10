@@ -4,6 +4,5 @@
 
 ***
 
-
 1. Cài đặt môi trường phát triển, Arduino IDE, driver
 2. 
