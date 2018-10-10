@@ -8,6 +8,6 @@ Có trên dưới 30 loại và chúng hầu như đều tương thích với No
 
 Nếu dùng bo mạch ESP32 gốc dạng module thì cần bộ chuyển USB serial và hàn vào các chân kết nối VIN (3.3v) và GND để cấp nguồn, TXD và RXD để lập nạp chương trình và giám sát, RTS để reset.
 Nếu sử dụng bo mạch phát triển thì chỉ cần cắm cáp micro-USB to USB-A, thiết bị sẽ xuất hiện trên Linux ở đường dẫn /dev/ttyUSBx (x là thứ tự của thiết bị bắt đầu từ 0).
-
+Nếu bị lỗi permission denied thì thêm người dùng hiện tại vào nhóm dialout: > sudo usermod -a -G dialout user
 
 
