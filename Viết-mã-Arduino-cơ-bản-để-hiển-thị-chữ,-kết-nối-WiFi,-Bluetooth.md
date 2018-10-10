@@ -4,6 +4,10 @@
 Có trên dưới 30 loại và chúng hầu như đều tương thích với NodeMCU-ESP32 gốc, ESP32 là dự án nguồn mở nên các nhà cung cấp có thể chỉnh sửa và cho ra các bản khác nhau
 Để viết wiki này tôi sử dụng ESP32 WROOM32
 
+## Sơ đồ các pin kết nối
+
+![Pinoutinout](https://raw.githubusercontent.com/gojimmypi/ESP32/master/images/myESP32%20DevKitC%20pinout.png)
+
 ## Kết nối ESP32
 
 1.
@@ -89,6 +93,10 @@ a = Serial.read()
 
 ## Kết nối WiFi
 
+```
+include <WiFi.h>
+```
+
 Bắt đầu kết nối WiFi:
 ```
 WiFi.begin("SSID", "password");
@@ -115,4 +123,46 @@ WiFi.mode(WIFI_OFF);
 Hàm delay giống sleep trong chương trình C bình thường nhưng sẽ chiếm trọn CPU, mạch không thể phản hồi trong thời gian delay chạy.
 
 ## Ghép nối Bluetooth
+```
+#include <BluetoothSerial.h>
+```
+
+Khởi chạy bluetooth và cho phép các thiết bị kết nối tới ESP32:
+```
+BluetoothSerial BT;
+BT.begin("My ESP Board")
+```
+
+Sử dụng như một cổng serial:
+```
+if (Serial.available())
+Serial.print(Serial.read())
+```
+
+Để giao tiếp và thử nghiệm với bluetooth thì chỉ cần kết nối bluetooth tới 'My ESP Board' và mở terminal trên cổng COM/tty tương ứng.
+Cũng có thể sử dụng ứng dụng cho Android: <https://play.google.com/store/apps/details?id=de.kai_morich.serial_bluetooth_terminal>
+Đây là Bluetooth cổ điển với tốc độ truyền dữ liệu cao.
+Bluetooth Low Energy cần phải ghép nối và chạy dạng server, mã ví du như sau:
+```
+```
+
+## Hiển thị trên màn hình monochrome (u8g2)
+```
+#include <U8g2lib.h>
+```
+
+
+## Sử dụng cảm biển cảm ứng tích hợp của ESP32 (internal touch sensor)
+
+ESP32 có tích hợp 10 pin sử dụng cho cảm biến cảm ứng điện dung tích hợp trên mạch.
+Chỉ cần chạm tay vào các pin này, hoặc chạm vào bề mặt cảm ứng nối với pin đó là có thể gửi tín hiệu cảm ứng tới mạch.
+
+```
+// T0 là GPIO04
+// Đánh số từ T0 đến T9
+byte val = touchRead(T0);
+if ((50 - val) > 0)
+  Serial.println("Touch detected");
+```
+
 
