@@ -67,6 +67,7 @@ void loop() {
 ## In thông in ra cổng Serial
 
 Cổng serial dùng để lập trình cũng được dùng để xem output, nhập ký tự
+Tùy bo mạch Arduino mà có thể có nhiều cổng serial phụ, sử dụng các cổng này qua các biến Serial1, Serial2, Serial3, Serialx..
 
 Trước khi sử dụng, cần khởi động, 115200 ở đây là baud rate, đơn vị là kbits:
 ```
@@ -85,3 +86,33 @@ char a;
 if (Serial.available())
 a = Serial.read()
 ```
+
+## Kết nối WiFi
+
+Bắt đầu kết nối WiFi:
+```
+WiFi.begin("SSID", "password");
+```
+
+Chờ đến khi WiFi kết nối thành công:
+```
+while (WiFi.status() != WL_CONNECTED) {
+delay(1);
+}
+```
+
+In ra cổng serial địa chỉ IP hiện đã được gán:
+```
+Serial.println(WiFi.localIP());
+```
+
+Ngắt kết nối và tắt WiFi:
+```
+WiFi.disconnect(true);
+WiFi.mode(WIFI_OFF);
+```
+
+Hàm delay giống sleep trong chương trình C bình thường nhưng sẽ chiếm trọn CPU, mạch không thể phản hồi trong thời gian delay chạy.
+
+## Ghép nối Bluetooth
+
