@@ -5,6 +5,7 @@ Cần có Java Runtime Environment để sử dụng:
 Tải về:
 * https://www.arduino.cc/en/Main/Software
 
+![Arduino IDE](https://hackster.imgix.net/uploads/image/file/128502/arduinoide_freertos.png?auto=compress%2Cformat&w=1280&h=960&fit=max)
 
 ## Cài đặt driver USB serial (chỉ Windows & Mac)
 * CP2102:  https://www.silabs.com/products/development-tools/software/usb-to-uart-bridge-vcp-drivers
