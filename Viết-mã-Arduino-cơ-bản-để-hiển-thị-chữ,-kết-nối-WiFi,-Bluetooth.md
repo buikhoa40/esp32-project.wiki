@@ -80,6 +80,7 @@ Serial.begin(115200);
 
 In thông tin ra cổng serial
 ```
+Serial.print("just print...");
 Serial.println("without newline...")
 Serial.printf("", ...)
 ```
@@ -150,7 +151,31 @@ Bluetooth Low Energy cần phải ghép nối và chạy dạng server, mã ví 
 ```
 #include <U8g2lib.h>
 ```
+Cấu hình kết nối tới màn hình cho U8g2 khá là đơn giản, chỉ cần khai báo:
+- Model màn hình
+- Độ phân giải WxH
+- Hãng sản xuất (để NONAME nếu không chắc)
+- Số bit màu (1, 2)
+- Chế độ kết nối (Software hoặc Hardware, Hardware thì cần <Wire.h>)
+- Giao thức kết nối
+- Pin nào kết nối vào màn hình
+Màn hình SH1106 và SSD1306 thì cần 2 pin kết nối nguồn 3.3v, 2 pin kết nối tới pin có hỗ trợ I2C của mạch
 
+VD:
+```
+U8G2_SSD1306_128X64_NONAME_1_HW_I2C u8g2(U8G2_R0, 22, 21);
+void setup() {
+    u8g2.begin();
+}
+// In ra 1 dòng chữ 'Hello World!'
+void loop() {
+    u8g2.firstPage();
+    do {
+        u8g2.setFont(u8x8_font_chroma48medium8_r);
+        u8g2drawString(0,0,"Hello World!");
+    } while(u8g2.nextPage());
+}
+```
 
 ## Sử dụng cảm biển cảm ứng tích hợp của ESP32 (internal touch sensor)
 
