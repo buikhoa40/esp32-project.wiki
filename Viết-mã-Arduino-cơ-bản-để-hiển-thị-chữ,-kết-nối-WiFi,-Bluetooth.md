@@ -162,6 +162,12 @@ Cấu hình kết nối tới màn hình cho U8g2 khá là đơn giản, chỉ c
 Màn hình SH1106 và SSD1306 thì cần 2 pin kết nối nguồn 3.3v, 2 pin kết nối tới pin có hỗ trợ I2C của mạch
 
 VD:
+- mạch điều khiển OLED SSD1306
+- 128X64 pixels
+- NONAME (mặc định)
+- 1 (monochrome)
+- HW (SW khá là chậm, chỉ dùng SW nếu mạch không hỗ trợ giao thức I2C của SSD1306)
+- 22 (pin I2C SDA), 21 (pin I2C SCL) (địa chỉ 2 pin kết nối tới SSD1306)
 ```
 U8G2_SSD1306_128X64_NONAME_1_HW_I2C u8g2(U8G2_R0, 22, 21);
 void setup() {
@@ -191,3 +197,4 @@ if ((50 - val) > 0)
 ```
 
 
+-------------------------------------------------------------------------------------------------------
