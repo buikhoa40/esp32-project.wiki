@@ -3,6 +3,7 @@
 ---------------------------------------------------------
 
 - UBuntu 16.04 hoặc 18.04 (https://www.ubuntu.com/download)
+- git (dùng apt-get install)
 - Python 3.5 (https://www.python.org)
 - Python: Jupyter (http://jupyter.org)
 - Python: numpy, scipy, scikit-learn, pandas (dùng pip để cài đặt)
