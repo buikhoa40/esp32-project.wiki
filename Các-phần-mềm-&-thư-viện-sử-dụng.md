@@ -12,6 +12,7 @@
 - Android Studio (https://developer.android.com/studio)
 - Node-Red (https://github.com/node-red)
 - Processing IDE và Python mode (https://processing.org và https://py.processing.org)
+- Docker (https://www.docker.com)
 - 
 - Tham khảo về sử dụng MPU và machine learning trong dự đoán chuyển động: (https://www.kaggle.com/alirezacman/hapt-human-action-recognition-using-smartphone)
 
