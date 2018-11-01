@@ -9,7 +9,7 @@ Tài liệu này có thẻ sử dụng đến các nguồn bên nguoài và cũn
 
 Các phần:
 1. [[Cài đặt môi trường phát triển, Arduino IDE, driver, các thư viện|Cài đặt môi trường phát triển, Arduino IDE, driver, các thư viện]]
-2. [[Các phần mềm và thư viện sử dụng|Các phần mềm & thư viện sử dụng]]
+2. [[Các phần mềm và thư viện sử dụng|Các phần mềm và thư viện sử dụng]]
 3. [[Viết mã Arduino cơ bản để hiển thị chữ, kết nối WiFi, Bluetooth|Viết mã Arduino cơ bản để hiển thị chữ, kết nối WiFi, Bluetooth]]
 4. [[Cấu hình cảm biến gia tốc MPU6050 trên dãy I2C có hạn của ESP32 và lấy output từ MPU6050 qua WiFi|Cấu hình cảm biến gia tốc MPU6050 trên dãy I2C có hạn của ESP32 và lấy output từ MPU6050 qua WiFi]]
 5. [[Xử lý thời gian thực bằng module DS1307 và NTP server|Xử lý thời gian thực bằng module DS1307 và NTP server]]
