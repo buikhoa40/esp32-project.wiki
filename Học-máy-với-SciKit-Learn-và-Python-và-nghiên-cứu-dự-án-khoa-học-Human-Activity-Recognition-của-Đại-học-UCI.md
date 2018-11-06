@@ -1,9 +1,6 @@
 Học máy với SciKit Learn và Python và nghiên cứu dự án khoa học Human Activity Recognition của Đại học UCI
 
 ## Học máy
-
-    "Là việc sử dụng các thuật toán phân tích dữ liệu để tạo một mô hình phân tích giúp xử lý dữ liệu tự động mà không cần sự can thiệp của con người, ý tưởng là từ các phần mềm logic ta có thể học hỏi, xác định mẫu từ các dữ liệu phức tạp được nạp vào"
-
 ## Python
 
    Là ngôn ngữ lập trình được sử dụng phổ biến trong khoa học dữ liệu.
