@@ -49,8 +49,8 @@ SciKit có 6 chức năng chính:
 
 Là 2 tập dữ liệu của đội nghiên cứu tại University of California, Irvine (Đại học Califorina, Irvine)
 
-## "Fusion of Smartphone Motion Sensors for Physical Activity Recognition"
+## "Fusion of Smartphone Motion Sensors for Physical Activity Recognition"
 
-Là tập dữ liệu 
+Là tập dữ liệu được ghi lại bởi nhóm nghiên cứu của Pervasive Systems Group, Đại học Twente, Hà Lan
 
 ## 
